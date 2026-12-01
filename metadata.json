@@ -1,0 +1,6 @@
+{
+  "name": "Patient Admission System",
+  "description": "A clean, responsive clinical dashboard for managing hospital patient admissions, ward assignments, and discharges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
