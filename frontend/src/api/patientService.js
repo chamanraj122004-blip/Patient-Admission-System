@@ -1,77 +1,77 @@
 // Toggle this flag to false when connecting to the Python Flask REST API.
-export const USE_MOCK_DATA = true;
+export const USE_MOCK_DATA = false;
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
-const STORAGE_KEY = 'patient_admission_system_records_v1';
+const STORAGE_KEY = "patient_admission_system_records_v1";
 
 const INITIAL_MOCK_PATIENTS = [
   {
-    id: 'PAT-1001',
-    name: 'Rajeshwari Iyer',
+    id: "PAT-1001",
+    name: "Rajeshwari Iyer",
     age: 58,
-    gender: 'Female',
-    ward: 'ICU',
-    department: 'Cardiology',
-    doctor: 'Dr. Aarav Sharma',
-    admission_date: '2026-11-26',
-    status: 'Admitted',
+    gender: "Female",
+    ward: "ICU",
+    department: "Cardiology",
+    doctor: "Dr. Aarav Sharma",
+    admission_date: "2026-11-26",
+    status: "Admitted",
   },
   {
-    id: 'PAT-1002',
-    name: 'Siddharth Deshmukh',
+    id: "PAT-1002",
+    name: "Siddharth Deshmukh",
     age: 34,
-    gender: 'Male',
-    ward: 'Surgical',
-    department: 'Orthopedics',
-    doctor: 'Dr. Rohan Kulkarni',
-    admission_date: '2026-11-28',
-    status: 'Admitted',
+    gender: "Male",
+    ward: "Surgical",
+    department: "Orthopedics",
+    doctor: "Dr. Rohan Kulkarni",
+    admission_date: "2026-11-28",
+    status: "Admitted",
   },
   {
-    id: 'PAT-1003',
-    name: 'Ananya Chatterjee',
+    id: "PAT-1003",
+    name: "Ananya Chatterjee",
     age: 29,
-    gender: 'Female',
-    ward: 'Maternity',
-    department: 'General Medicine',
-    doctor: 'Dr. Priya Nair',
-    admission_date: '2026-11-22',
-    status: 'Discharged',
+    gender: "Female",
+    ward: "Maternity",
+    department: "General Medicine",
+    doctor: "Dr. Priya Nair",
+    admission_date: "2026-11-22",
+    status: "Discharged",
   },
   {
-    id: 'PAT-1004',
-    name: 'Kabir Malhotra',
+    id: "PAT-1004",
+    name: "Kabir Malhotra",
     age: 7,
-    gender: 'Male',
-    ward: 'Pediatric',
-    department: 'Pediatrics',
-    doctor: 'Dr. Sneha Reddy',
-    admission_date: '2026-11-29',
-    status: 'Admitted',
+    gender: "Male",
+    ward: "Pediatric",
+    department: "Pediatrics",
+    doctor: "Dr. Sneha Reddy",
+    admission_date: "2026-11-29",
+    status: "Admitted",
   },
   {
-    id: 'PAT-1005',
-    name: 'Meenakshi Sundaram',
+    id: "PAT-1005",
+    name: "Meenakshi Sundaram",
     age: 64,
-    gender: 'Female',
-    ward: 'General Ward',
-    department: 'Oncology',
-    doctor: 'Dr. Vikram Joshi',
-    admission_date: '2026-11-19',
-    status: 'Discharged',
+    gender: "Female",
+    ward: "General Ward",
+    department: "Oncology",
+    doctor: "Dr. Vikram Joshi",
+    admission_date: "2026-11-19",
+    status: "Discharged",
   },
   {
-    id: 'PAT-1006',
-    name: 'Devansh Patel',
+    id: "PAT-1006",
+    name: "Devansh Patel",
     age: 45,
-    gender: 'Male',
-    ward: 'Emergency',
-    department: 'Neurology',
-    doctor: 'Dr. Aarav Sharma',
-    admission_date: '2026-11-30',
-    status: 'Admitted',
+    gender: "Male",
+    ward: "Emergency",
+    department: "Neurology",
+    doctor: "Dr. Aarav Sharma",
+    admission_date: "2026-11-30",
+    status: "Admitted",
   },
 ];
 
@@ -115,11 +115,10 @@ function generateNextMockId(patients) {
 async function parseErrorResponse(response) {
   let message = `Request failed with status ${response.status}`;
   try {
-    const contentType = response.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
       const body = await response.json();
-      message =
-        body?.error || body?.message || body?.detail || message;
+      message = body?.error || body?.message || body?.detail || message;
     } else {
       const text = await response.text();
       if (text.trim()) {
@@ -137,7 +136,7 @@ async function parseErrorResponse(response) {
  * Supports optional search, ward, department, and doctor query params.
  */
 export async function getPatients(filters = {}) {
-  const { search = '', ward = '', department = '', doctor = '' } = filters;
+  const { search = "", ward = "", department = "", doctor = "" } = filters;
 
   if (USE_MOCK_DATA) {
     const patients = readMockPatients();
@@ -164,17 +163,17 @@ export async function getPatients(filters = {}) {
   }
 
   const params = new URLSearchParams();
-  if (search.trim()) params.set('search', search.trim());
-  if (ward) params.set('ward', ward);
-  if (department) params.set('department', department);
-  if (doctor) params.set('doctor', doctor);
+  if (search.trim()) params.set("search", search.trim());
+  if (ward) params.set("ward", ward);
+  if (department) params.set("department", department);
+  if (doctor) params.set("doctor", doctor);
 
   const queryString = params.toString();
-  const url = `${API_BASE_URL}/patients${queryString ? `?${queryString}` : ''}`;
+  const url = `${API_BASE_URL}/patients${queryString ? `?${queryString}` : ""}`;
 
   const response = await fetch(url, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
+    method: "GET",
+    headers: { Accept: "application/json" },
   });
 
   if (!response.ok) {
@@ -196,7 +195,7 @@ export async function createPatient(patientData) {
       id: generateNextMockId(patients),
       name: patientData.name.trim(),
       age: Number(patientData.age),
-      status: patientData.status || 'Admitted',
+      status: patientData.status || "Admitted",
     };
     const updated = [newPatient, ...patients];
     writeMockPatients(updated);
@@ -204,10 +203,10 @@ export async function createPatient(patientData) {
   }
 
   const response = await fetch(`${API_BASE_URL}/patients`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify(patientData),
   });
@@ -227,7 +226,7 @@ export async function updatePatient(id, patientData) {
     const patients = readMockPatients();
     const index = patients.findIndex((p) => String(p.id) === String(id));
     if (index === -1) {
-      throw new Error('Patient record not found.');
+      throw new Error("Patient record not found.");
     }
     const updatedPatient = {
       ...patients[index],
@@ -245,10 +244,10 @@ export async function updatePatient(id, patientData) {
   const response = await fetch(
     `${API_BASE_URL}/patients/${encodeURIComponent(id)}`,
     {
-      method: 'PUT',
+      method: "PUT",
       headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
+        "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify(patientData),
     },
@@ -269,11 +268,11 @@ export async function dischargePatient(id) {
     const patients = readMockPatients();
     const index = patients.findIndex((p) => String(p.id) === String(id));
     if (index === -1) {
-      throw new Error('Patient record not found.');
+      throw new Error("Patient record not found.");
     }
     const updatedPatient = {
       ...patients[index],
-      status: 'Discharged',
+      status: "Discharged",
     };
     const nextPatients = [...patients];
     nextPatients[index] = updatedPatient;
@@ -284,8 +283,8 @@ export async function dischargePatient(id) {
   const response = await fetch(
     `${API_BASE_URL}/patients/${encodeURIComponent(id)}/discharge`,
     {
-      method: 'PATCH',
-      headers: { Accept: 'application/json' },
+      method: "PATCH",
+      headers: { Accept: "application/json" },
     },
   );
 
@@ -304,7 +303,7 @@ export async function deletePatient(id) {
     const patients = readMockPatients();
     const exists = patients.some((p) => String(p.id) === String(id));
     if (!exists) {
-      throw new Error('Patient record not found.');
+      throw new Error("Patient record not found.");
     }
     const filtered = patients.filter((p) => String(p.id) !== String(id));
     writeMockPatients(filtered);
@@ -314,8 +313,8 @@ export async function deletePatient(id) {
   const response = await fetch(
     `${API_BASE_URL}/patients/${encodeURIComponent(id)}`,
     {
-      method: 'DELETE',
-      headers: { Accept: 'application/json' },
+      method: "DELETE",
+      headers: { Accept: "application/json" },
     },
   );
 
